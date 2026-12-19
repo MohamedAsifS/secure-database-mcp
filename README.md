@@ -28,6 +28,16 @@
 
 Secure Database is a hosted, multi-user **Model Context Protocol (MCP)** server that lets AI clients (such as Codex, Claude, or Cursor) inspect PostgreSQL schemas and execute strictly bounded, read-only SQL queries against a user's own database. Credentials are entered exclusively through an authenticated React web UI, encrypted at rest, and never passed through LLM prompts or MCP tool arguments.
 
+- **Live site:** [mcp.mohamedasifs.tech](https://mcp.mohamedasifs.tech)
+
+### Screenshots
+
+Live captures from `https://mcp.mohamedasifs.tech` (public views only; no user credentials or real database data):
+
+| Overview & Sample Workspace | Agent Setup Guide (`#agent`) |
+| :---: | :---: |
+| ![Secure Database hero and sample read-only workspace](assets/01-overview.png) | ![Secure Database MCP setup guide and first prompt](assets/02-connect-agent.png) |
+
 ## 2. Problem Statement
 
 Connecting AI agents directly to PostgreSQL databases introduces three core risks:
@@ -245,7 +255,7 @@ secure-database-mcp/
 │   ├── architecture.md
 │   ├── security.md
 │   └── setup.md
-├── assets/                 # Reserved for verified UI screenshots (none bundled in source)
+├── assets/                 # Verified live UI screenshots from mcp.mohamedasifs.tech
 ├── .gitignore
 └── README.md
 ```
@@ -320,7 +330,6 @@ In the private production deployment (infrastructure templates and CI/CD workflo
 
 - **Supabase JWT audience binding (RFC 8707):** FastMCP's Supabase provider does not guarantee resource-specific token audience binding; project-issued tokens should not be treated as independently audience-bound to this MCP server alone (noted in source README).
 - **Read-only transactions are not a full sandbox:** Privileged PostgreSQL functions could still cause side effects if granted; users must connect with a dedicated least-privilege `SELECT`-only PostgreSQL role.
-- **No pre-existing UI screenshots:** The source repository did not contain product screenshots, so `assets/` is kept empty rather than using synthetic mockups.
 - **External client validation:** Automated protocol tests do not certify end-to-end compatibility across every external MCP client (ChatGPT, Claude, Cursor, Codex).
 
 ## 22. Future Improvements
