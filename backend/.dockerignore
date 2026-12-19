@@ -1,0 +1,15 @@
+.git
+.gitignore
+__pycache__
+.pytest_cache
+.ruff_cache
+.env
+build
+dist
+*.egg-info
+*.pyc
+*.pyo
+*.pyd
+.venv
+frontend
+documents

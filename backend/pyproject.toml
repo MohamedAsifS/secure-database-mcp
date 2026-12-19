@@ -1,0 +1,50 @@
+[project]
+name = "secure-database"
+version = "0.3.0"
+description = "Hosted FastAPI and FastMCP PostgreSQL server with Supabase authentication"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic==1.20.1",
+  "fastapi==0.165.1",
+  "fastmcp==4.2.6",
+  "httpx2==2.18.1",
+  "cryptography==51.0.0",
+  "psycopg[binary]==3.3.9",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "sqlalchemy==2.1.9",
+  "sqlglot==30.37.0",
+  "uvicorn==0.55.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4.2",
+  "pytest-asyncio>=1.2.0",
+  "ruff>=0.13.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+src = ["app", "tests", "scripts"]
+exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["migrations/script.py.mako"]

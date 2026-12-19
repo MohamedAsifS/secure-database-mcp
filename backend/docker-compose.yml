@@ -1,0 +1,7 @@
+services:
+  secure-database:
+    build: .
+    ports:
+      - "127.0.0.1:8002:8000"
+    env_file: .env
+    restart: unless-stopped
